@@ -1,0 +1,145 @@
+<title>I'm Sorry</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f3c9cf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Young+Serif&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and hushed
+   IDEA a handwritten love note on good paper, tucked in a rose envelope with a pressed tulip
+   PICTURE the letter itself, large, with a drawn tulip sprig and wax heart seal
+   COLOUR blush ground, deep rose, warm paper, plum ink; night is a deep plum
+   TYPE Young Serif display + Caveat handwriting, DM Sans for buttons
+   LAYOUT one centred letter column, card list and question beneath; same on phone */
+:root{color-scheme:light dark;--bg:light-dark(#f3c9cf,#241419);--bg2:light-dark(#eab3bc,#331b22);--paper:light-dark(#fffaf6,#fbefe9);--ink:light-dark(#3b1d29,#3b1d29);--text:light-dark(#3b1d29,#f7e4e6);--rose:light-dark(#b8325a,#e2557f);--leaf:#5f8a5a;--soft:light-dark(#7a4a5a,#d7b3bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg) 40%,var(--bg2));background-color:var(--bg);color:var(--text);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+.wrap{max-width:560px;margin:0 auto;padding-block:clamp(28px,6vw,64px) 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:400 clamp(34px,8vw,48px)/1.05 "Young Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 6px;text-align:center}
+.sub{text-align:center;color:var(--soft);margin:0 0 28px}
+.env{position:relative;padding-top:34px}
+.env::before{content:"";position:absolute;left:4%;right:4%;top:60px;bottom:-14px;background:var(--rose);border-radius:14px;opacity:.9}
+.letter{position:relative;background:var(--paper);color:var(--ink);border-radius:6px;padding:34px clamp(22px,6vw,40px) 30px;box-shadow:0 1px 0 #0001,0 14px 28px -16px #6b1d3a66;background-image:repeating-linear-gradient(transparent 0 37px,#e9c9cf 37px 38px);background-position:0 18px;animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.seal{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:52px;height:52px}
+.tulip{position:absolute;right:10px;bottom:8px;width:86px;height:120px;opacity:.95;pointer-events:none}
+.note{font:500 clamp(22px,5.4vw,26px)/38px "Caveat",cursive;margin:0}
+.note p{margin:0 0 38px}
+.note p:last-child{margin:0}
+.sign{font-weight:700;font-size:1.15em;color:var(--rose);padding-right:80px}
+h2{font:400 26px/1.1 "Young Serif",Georgia,serif;letter-spacing:-.01em;margin:48px 0 14px;text-align:center}
+.reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.reasons li{background:color-mix(in srgb,var(--paper) 85%,transparent);color:var(--ink);border-radius:12px;padding:14px 14px 14px 40px;position:relative;font:500 21px/1.2 "Caveat",cursive}
+.reasons li::before{content:"";position:absolute;left:14px;top:18px;width:14px;height:13px;background:var(--rose);clip-path:path("M7 13 L1.2 6.6 A3.4 3.4 0 0 1 7 2 A3.4 3.4 0 0 1 12.8 6.6 Z")}
+.ask{margin-top:44px;text-align:center;position:relative;min-height:170px}
+.ask p{font:400 30px/1.1 "Young Serif",Georgia,serif;margin:0 0 18px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px}
+button{font:600 17px "DM Sans",sans-serif;border:0;border-radius:999px;padding:14px 26px;min-height:48px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.yes{background:var(--rose);color:#fff}
+.no{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1.5px currentColor;transition:left .25s,top .25s}
+.done{font:700 34px/1.2 "Caveat",cursive;color:var(--rose)}
+.share{margin-top:40px;text-align:center;color:var(--soft);font-size:14px}
+.share button{background:color-mix(in srgb,var(--paper) 70%,transparent);color:var(--ink);font-size:15px;padding:10px 18px;min-height:44px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.hearts span{position:absolute;bottom:-40px;width:22px;height:20px;background:var(--rose);clip-path:path("M11 20 L1.8 10 A5.4 5.4 0 0 1 11 3 A5.4 5.4 0 0 1 20.2 10 Z");animation:up var(--d) ease-out forwards}
+@keyframes up{to{transform:translate(var(--x),-110vh) rotate(var(--r));opacity:0}}
+@media(max-width:400px){.reasons{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.letter{animation:none}.hearts{display:none}}
+</style>
+
+<div class="wrap">
+  <h1>I'm so sorry</h1>
+  <p class="sub">A little note for you. Read it slowly.</p>
+
+  <div class="env">
+    <article class="letter">
+      <svg class="seal" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="24" fill="#9e2447"/>
+        <circle cx="26" cy="26" r="18" fill="none" stroke="#c94a6e" stroke-width="2"/>
+        <path d="M26 35 L17.5 26.5 A5 5 0 0 1 26 19.5 A5 5 0 0 1 34.5 26.5 Z" fill="#f3c9cf"/>
+      </svg>
+      <div class="note">
+        <p>Hey you,</p>
+        <p>I'm really, truly sorry about today. I was a mess, and I took it out on the one person I'd never want to hurt. You didn't deserve any of it.</p>
+        <p>You're patient when I'm not. You make ordinary days feel like something. You are honestly amazing, and I don't tell you enough.</p>
+        <p>Can we start over? I'll bring snacks and a much better attitude.</p>
+        <p class="sign">All my love, me</p>
+      </div>
+      <svg class="tulip" viewBox="0 0 86 120" aria-hidden="true">
+        <path d="M44 118 C42 92 46 70 44 46" stroke="#5f8a5a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M44 96 C30 92 20 78 22 62 C34 68 42 80 44 96Z" fill="#6f9a66"/>
+        <path d="M45 84 C58 80 68 68 66 54 C55 60 47 70 45 84Z" fill="#82ab77"/>
+        <path d="M44 48 C30 46 26 30 30 14 C36 22 40 26 44 26 C48 26 52 22 58 14 C62 30 58 46 44 48Z" fill="#d9466f"/>
+        <path d="M44 48 C38 40 38 24 44 8 C50 24 50 40 44 48Z" fill="#b8325a"/>
+        <path d="M33 20 C34 30 37 38 42 44" stroke="#f08aa6" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </article>
+  </div>
+
+  <h2>Things I should've said today</h2>
+  <ul class="reasons">
+    <li>You're my favourite person</li>
+    <li>You make me laugh even when I'm grumpy</li>
+    <li>You feel like home</li>
+    <li>I'm so lucky it's you</li>
+  </ul>
+
+  <section class="ask" id="ask">
+    <p>Forgive me?</p>
+    <div class="btns" id="btns">
+      <button class="yes" id="yes">Yes, come here</button>
+      <button class="no" id="no">No</button>
+    </div>
+  </section>
+
+  <div class="share">
+    <button id="copy">Copy link to send</button>
+    <div id="copied" hidden>Copied. Paste it in your chat.</div>
+  </div>
+</div>
+<div class="hearts" id="hearts"></div>
+
+<script>
+{
+  const no=document.getElementById('no'),yes=document.getElementById('yes'),btns=document.getElementById('btns'),ask=document.getElementById('ask');
+  const noLines=['No','Are you sure?','Really sure?','Pretty please?','I made you a whole app','Okay that button is broken'];
+  let n=0;
+  const dodge=e=>{
+    if(e)e.preventDefault();
+    n=Math.min(n+1,noLines.length-1);
+    no.textContent=noLines[n];
+    const s=1+n*.12;yes.style.transform='scale('+s+')';
+    const b=btns.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;
+    no.style.position='absolute';
+    no.style.left=Math.max(0,Math.random()*(b.width-w))+'px';
+    no.style.top=(60+Math.random()*60)+'px';
+  };
+  no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+  no.addEventListener('click',dodge);
+  yes.addEventListener('click',()=>{
+    ask.innerHTML='<div class="done">Yay. I love you so much. Come here and let me hug you.</div>';
+    burst();
+  });
+  const burst=()=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const box=document.getElementById('hearts');
+    for(let i=0;i<40;i++){
+      const h=document.createElement('span');
+      h.style.left=(Math.random()*100)+'vw';
+      h.style.setProperty('--d',(2.4+Math.random()*2.2)+'s');
+      h.style.setProperty('--x',(Math.random()*120-60)+'px');
+      h.style.setProperty('--r',(Math.random()*90-45)+'deg');
+      h.style.animationDelay=(Math.random()*.8)+'s';
+      h.style.scale=.6+Math.random()*.9;
+      box.appendChild(h);
+    }
+    setTimeout(()=>{box.innerHTML=''},6000);
+  };
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(location.href);document.getElementById('copied').hidden=false}catch(e){}
+  });
+}
+</script>
